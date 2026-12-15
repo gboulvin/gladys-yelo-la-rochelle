@@ -2,7 +2,7 @@
   "name": "gladys-yelo-la-rochelle",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Yélo La Rochelle bike stations for Gladys Assistant (external integration).",
   "type": "module",
   "main": "index.js",
   "scripts": {

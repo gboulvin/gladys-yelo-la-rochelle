@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Yélo La Rochelle integration, created from the Gladys JavaScript template.
+- One device per Yélo bike station (bikes available, free docks), read from the La Rochelle open data.
+- Scene triggers `station_empty` and `station_full`, scene action `get_station_availability`, and the `yelo_network` dashboard widget.
+- Manifest texts and documentation in English, French, German and Spanish; cloud transport, France only (`countries`).
+
+### Removed
+
+- The template's demonstration devices, Open-Meteo weather example, and their scene entries, widget and tests.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
 
 [Unreleased]: https://github.com/gboulvin/gladys-yelo-la-rochelle/commits/main
