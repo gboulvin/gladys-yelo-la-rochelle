@@ -3,79 +3,65 @@
   "type": "device",
   "name": "Yélo La Rochelle",
   "description": {
-    "en": "Réseau de La Rochelle",
-    "fr": "Intégration Yélo La Rochelle pour Gladys Assistant.",
-    "de": "Yélo La Rochelle-Integration für Gladys Assistant.",
-    "es": "Integración de Yélo La Rochelle para Gladys Assistant."
+    "en": "Yélo La Rochelle bike stations: free bikes and docks",
+    "fr": "Stations vélos Yélo La Rochelle : vélos et places libres",
+    "de": "Yélo La Rochelle Fahrradstationen: freie Räder und Plätze",
+    "es": "Estaciones de bicicletas Yélo La Rochelle: bicis y anclajes"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-yelo-la-rochelle:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-yelo-la-rochelle/main/cover.png",
   "categories": ["transport"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Reads the free open data of the La Rochelle agglomeration: no account, no API key. Every Yélo self-service bike station is offered as a device.",
+        "fr": "Lit les données ouvertes gratuites de l'agglomération de La Rochelle : pas de compte, pas de clé d'API. Chaque station de vélos en libre-service Yélo est proposée comme appareil.",
+        "de": "Liest die freien Open Data der Agglomeration La Rochelle: kein Konto, kein API-Schlüssel. Jede Yélo-Leihradstation wird als Gerät angeboten.",
+        "es": "Lee los datos abiertos gratuitos de la aglomeración de La Rochelle: sin cuenta ni clave de API. Cada estación de bicicletas Yélo se ofrece como dispositivo."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://transport.data.gouv.fr/datasets/yelo-disponibilite-des-velos-en-libre-service",
+          "label": {
+            "en": "Yélo open data",
+            "fr": "Données ouvertes Yélo",
+            "de": "Yélo Open Data",
+            "es": "Datos abiertos de Yélo"
+          }
         }
-      ]
-    },
-    {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often stations are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des stations, en secondes (une minute minimum).",
+        "de": "Wie oft die Stationen gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de las estaciones, en segundos (mínimo un minuto)."
+      },
+      "placeholder": {
+        "en": "e.g. 300",
+        "fr": "ex. 300",
+        "de": "z. B. 300",
+        "es": "p. ej. 300"
       },
       "required": false,
       "default": 300,
@@ -85,95 +71,220 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the Yélo open data",
+        "fr": "Tester les données ouvertes Yélo",
+        "de": "Yélo-Open-Data testen",
+        "es": "Probar los datos abiertos de Yélo"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "station_empty",
+      "label": {
+        "en": "Station empty",
+        "fr": "Station vide",
+        "de": "Station leer",
+        "es": "Estación vacía"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The last bike of a station was taken.",
+        "fr": "Le dernier vélo d'une station vient d'être pris.",
+        "de": "Das letzte Fahrrad einer Station wurde genommen.",
+        "es": "Se ha cogido la última bicicleta de una estación."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Station",
+            "fr": "Station",
+            "de": "Station",
+            "es": "Estación"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "station",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Station name",
+            "fr": "Nom de la station",
+            "de": "Stationsname",
+            "es": "Nombre de la estación"
+          }
+        },
+        {
+          "key": "bikes",
+          "type": "number",
+          "label": {
+            "en": "Bikes available",
+            "fr": "Vélos disponibles",
+            "de": "Verfügbare Fahrräder",
+            "es": "Bicicletas disponibles"
+          }
+        },
+        {
+          "key": "docks",
+          "type": "number",
+          "label": {
+            "en": "Free docks",
+            "fr": "Places libres",
+            "de": "Freie Stellplätze",
+            "es": "Anclajes libres"
+          }
+        }
+      ]
+    },
+    {
+      "key": "station_full",
+      "label": {
+        "en": "Station full",
+        "fr": "Station pleine",
+        "de": "Station voll",
+        "es": "Estación llena"
+      },
+      "description": {
+        "en": "The last free dock of a station was taken.",
+        "fr": "La dernière place libre d'une station vient d'être prise.",
+        "de": "Der letzte freie Stellplatz einer Station wurde belegt.",
+        "es": "Se ha ocupado el último anclaje libre de una estación."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Station",
+            "fr": "Station",
+            "de": "Station",
+            "es": "Estación"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "station",
+          "type": "string",
+          "label": {
+            "en": "Station name",
+            "fr": "Nom de la station",
+            "de": "Stationsname",
+            "es": "Nombre de la estación"
+          }
+        },
+        {
+          "key": "bikes",
+          "type": "number",
+          "label": {
+            "en": "Bikes available",
+            "fr": "Vélos disponibles",
+            "de": "Verfügbare Fahrräder",
+            "es": "Bicicletas disponibles"
+          }
+        },
+        {
+          "key": "docks",
+          "type": "number",
+          "label": {
+            "en": "Free docks",
+            "fr": "Places libres",
+            "de": "Freie Stellplätze",
+            "es": "Anclajes libres"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "get_station_availability",
+      "label": {
+        "en": "Read a station's availability",
+        "fr": "Lire la disponibilité d'une station",
+        "de": "Verfügbarkeit einer Station lesen",
+        "es": "Leer la disponibilidad de una estación"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Reads the live bikes and free docks of a station.",
+        "fr": "Lit les vélos et places libres d'une station en direct.",
+        "de": "Liest die aktuellen Fahrräder und freien Plätze einer Station.",
+        "es": "Lee en directo las bicis y anclajes libres de una estación."
+      },
+      "timeout_seconds": 20,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Station",
+            "fr": "Station",
+            "de": "Station",
+            "es": "Estación"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "bikes",
+          "type": "number",
+          "label": {
+            "en": "Bikes available",
+            "fr": "Vélos disponibles",
+            "de": "Verfügbare Fahrräder",
+            "es": "Bicicletas disponibles"
+          }
+        },
+        {
+          "key": "docks",
+          "type": "number",
+          "label": {
+            "en": "Free docks",
+            "fr": "Places libres",
+            "de": "Freie Stellplätze",
+            "es": "Anclajes libres"
+          }
+        },
+        {
+          "key": "has_bikes",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "At least one bike",
+            "fr": "Au moins un vélo",
+            "de": "Mindestens ein Fahrrad",
+            "es": "Al menos una bicicleta"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "yelo_network",
+      "label": {
+        "en": "Yélo network",
+        "fr": "Réseau Yélo",
+        "de": "Yélo-Netz",
+        "es": "Red Yélo"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Bikes and free docks across all stations.",
+        "fr": "Vélos et places libres sur l'ensemble des stations.",
+        "de": "Fahrräder und freie Plätze aller Stationen.",
+        "es": "Bicicletas y anclajes libres de todas las estaciones."
+      },
+      "icon": "bike",
+      "action_timeout_seconds": 20
     }
-  ]
+  ],
+  "countries": ["FR"]
 }
